@@ -4306,12 +4306,12 @@ function ptHero(i,X,Y){const im=NI['a'+[0,7,10,11][i]];if(!im||!im.width)return;
 // =====================================================================
 const V2S={0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1};
 // secret gates (also used by tests): code, gate tile, stand tile (x center, floor row)
-const V2SEC={0:[{code:24,tx:124,ty:8,sx:122.4,sy:9},{code:23,tx:115,ty:26,sx:113.4,sy:27}],1:[{code:13,tx:183,ty:6,sx:183.5,sy:9}]};SOL[49]=1;
+const V2SEC={0:[{code:24,tx:126,ty:10,sx:125,sy:11},{code:23,tx:115,ty:26,sx:113.4,sy:27}],1:[{code:13,tx:183,ty:6,sx:183.5,sy:9}]};SOL[49]=1;
 function v2Grid(LW,R){const G=[];for(let y=0;y<R;y++){const a=new Uint8Array(LW);a.fill(1);G.push(a)}
  const S=(x0,y0,x1,y1,v)=>{for(let y=max(0,y0);y<=min(R-1,y1);y++)for(let x=max(0,x0);x<=min(LW-1,x1);x++)G[y][x]=v};return[G,S]}
 function v2L(si,G,LW,R,o){return Object.assign({si,grid:G,LW,R,top:0,bx:LW-24,E:[],pk:[],props:[],signs:[],tk:false,fl:[],sz:[],maxCam:LW*T-W,maxCamY:R*T-H,vert:1,bcy:0,
  dyn:[],v2:{rooms:[],lava:[],rise:null,vents:[],planks:new Map(),alarm:0,adoor:null,bd:0,mps:[],ice:new Set(),water:[],wind:[],springs:[],thorns:[],sw:[],traps:[],crys:[],sand:[],herd:null,pend:[],dark:0,emit:[],crush:[],icl:[],rings:[],ph:0}},o)}
-function genV2(si){const st=STAGES[si];if(si>1){const L0=V2G[si]();L0.amb=hx(st.amb);if(!L0.zones)L0.zones=[[0,0,L0.LW,L0.R,st.amb]];for(const m of L0.v2.mps)L0.dyn.push(m);if(L0.v2.sec)V2SEC[si]=L0.v2.sec;return L0}const L0=si===0?genV2a():genV2b();L0.amb=hx(st.amb);L0.zones=si===0?[[0,0,L0.LW,12,'#8890d0'],[0,12,L0.LW,L0.R,'#7474b4']]:[[0,0,L0.LW,12,'#b89080'],[0,12,L0.LW,L0.R,'#c48a6a']];return L0}
+function genV2(si){const st=STAGES[si];v2CovTmp=[];if(si>1){const L0=V2G[si]();L0.v2.cov=v2CovTmp;v2CovTmp=[];L0.amb=hx(st.amb);if(!L0.zones)L0.zones=[[0,0,L0.LW,L0.R,st.amb]];for(const m of L0.v2.mps)L0.dyn.push(m);if(L0.v2.sec)V2SEC[si]=L0.v2.sec;return L0}const L0=si===0?genV2a():genV2b();L0.v2.cov=v2CovTmp;v2CovTmp=[];L0.amb=hx(st.amb);L0.zones=si===0?[[0,0,L0.LW,12,'#8890d0'],[0,12,L0.LW,L0.R,'#7474b4']]:[[0,0,L0.LW,12,'#b89080'],[0,12,L0.LW,L0.R,'#c48a6a']];return L0}
 const XE=(type,x,gy,o)=>Object.assign({type,x:x*T,gy,o:.3},o||{});
 // ---------------- STAGE 0: LANKA NIGHTS (infiltration, searchlights) ----------------
 function genV2a(){const LW=200,R=32,[G,S]=v2Grid(LW,R);
@@ -4324,18 +4324,18 @@ function genV2a(){const LW=200,R=32,[G,S]=v2Grid(LW,R);
  // lower corridor + lock room 1
  S(76,22,111,26,0);S(85,18,103,21,0);S(88,23,90,23,1);S(98,23,100,23,1);
  // armor alcove under a weapon-3 lock
- S(116,25,120,26,0);G[25][115]=G[26][115]=23;
+ S(116,25,120,26,0);G[25][115]=G[26][115]=23;v2CovTmp.push({r:[116,25,120,26],gates:[[115,25],[115,26]],code:23,cd:0});
  // climb shaft (open to the sky) with rest ledges
  S(112,0,114,26,0);G[20][112]=1;G[13][112]=1;
  // rooftops B
- S(115,0,177,8,0);S(121,7,121,8,1);S(124,6,128,8,1);S(125,7,127,8,0);G[7][124]=G[8][124]=24;
+ S(115,0,177,8,0);S(121,7,121,8,1);S(124,9,125,10,0);G[10][126]=G[11][126]=24;S(127,10,129,11,0);v2CovTmp.push({r:[127,10,129,11],gates:[[126,10],[126,11]],code:24,cd:0});
  S(132,9,134,11,0);for(let x=132;x<=134;x++)G[11][x]=2;S(142,6,145,6,1);
  // mini-boss room (ceiling + doors)
  S(151,0,169,1,1);S(150,0,150,4,1);S(170,0,170,4,1);
  // boss walkway + arena + lightning rods (2-tall pillars)
  S(171,0,198,8,0);G[7][183]=G[8][183]=1;G[7][194]=G[8][194]=1;
  const L0=v2L(0,G,LW,R,{});L0.bx=LW-24;L0.v2.nowj=[[71,76.5]];
- L0.pk=[[63*T,5*T-16,'1'],[101.5*T,27*T-24,'t'],[118.5*T-12,27*T-34,'A2'],[126.5*T-8,9*T-22,'h'],[44*T,5*T-16,'l'],[54*T,5*T-16,'l']];
+ L0.pk=[[63*T,5*T-16,'1'],[101.5*T,27*T-24,'t'],[118.5*T-12,27*T-34,'A2'],[128.5*T-8,12*T-22,'h'],[44*T,5*T-16,'l'],[54*T,5*T-16,'l']];
  L0.signs=[[113*T,27*T]];
  L0.E=[XE('walker',8,9),XE('xlamp',27,9,{sw:[PI/2,.85,.8,240],ht:4}),XE('walker',33,9),XE('turret',35,9),
   XE('xguard',44,9),XE('xlamp',57,9,{sw:[PI/2,1.1,.6,270],ht:6}),XE('walker',62,9),XE('xcrow',52,0,{fy:2.6}),XE('xcrow',64,0,{fy:1.6}),
@@ -4366,7 +4366,7 @@ function genV2b(){const LW=210,R=34,[G,S]=v2Grid(LW,R);
  // mini-boss room
  S(159,0,181,8,0);S(160,0,180,1,1);S(159,0,159,4,1);S(181,0,181,4,1);
  // heart nook (head-bonk block 13) + walkway + arena
- S(182,0,209,8,0);S(182,2,185,6,1);S(183,3,184,5,0);G[6][183]=G[6][184]=13;
+ S(182,0,209,8,0);S(182,2,185,6,1);S(183,3,184,5,0);v2CovTmp.push({r:[183,3,184,5],gates:[[183,6],[184,6]],code:13,cd:0});G[6][183]=G[6][184]=13;
  const L0=v2L(1,G,LW,R,{});L0.bx=LW-24;L0.v2.nowj=[[89,94.5]];
  L0.pk=[[100*T,18*T-24,'t'],[183.5*T-8,5*T-22,'h'],[44.5*T-6,9*T-16,'l'],[76*T,5*T-16,'1']];
  L0.v2.lava=[{x0:30*T,x1:57*T,y:10*T+8,y1:13*T},{x0:146*T,x1:153*T,y:10*T+8,y1:13*T}];
@@ -4753,7 +4753,7 @@ function v2Push(e,dx,dy){if(dx){const y0=floor(e.y/T),y1=floor((e.y+e.h-1)/T);e.
 function v2Reset2(){const v=L.v2;v.rings=[];if(typeof XB!=='undefined'&&XB[L.si]&&XB[L.si].reset)XB[L.si].reset();for(const q of v.icl||[]){q.st='hang';q.t=0;q.y=q.y0}for(const q of v.crys)q.lit=0;for(const H of v.herds||[]){H.t=0;H.run=null;H.warn=0}for(const q of v.sw){q.t=0;if(q.cells)for(const[x,y]of q.cells)L.grid[y][x]=q.code||4}
  for(const m of v.mps){m.x=m.ax;m.y=m.ay}}
 const ovP=(x0,y0,x1,y1)=>!pl.dead&&pl.x+pl.w>x0&&pl.x<x1&&pl.y+pl.h>y0&&pl.y<y1;
-function v2Upd2(dt){const v=L.v2,p=pl,px=p.x+8,py=p.y+15;if(!v.rings)v.rings=[];
+function v2Upd2(dt){const v=L.v2,p=pl,px=p.x+8,py=p.y+15;if(!v.rings)v.rings=[];v2CovUpd();
  // moving platforms
  for(const m of v.mps){const k=(1-cos((time*TAU/m.per)+m.ph))/2,nx=m.ax+(m.bx-m.ax)*k,ny=m.ay+(m.by-m.ay)*k,dx=nx-m.x,dy=ny-m.y;m.x=nx;m.y=ny;carry(m,dx,dy)}
  // icicles
@@ -4767,7 +4767,7 @@ function v2Upd2(dt){const v=L.v2,p=pl,px=p.x+8,py=p.y+15;if(!v.rings)v.rings=[];
  for(const q of v.thorns){const c=((time+q.ph)%q.per)/q.per;q.lv=c<.55?0:c<.65?(c-.55)/.1*.3:c<.92?1:max(0,1-(c-.92)/.08);if(q.lv>.8&&ovP(q.x0,q.y-24,q.x1,q.y))hurt(4,px)}
  // wind
  for(const w of v.wind){let k=1;if(w.mode==='gust'){const c=((time+w.ph)%w.per)/w.per;k=c<.5?0:c<.6?(c-.5)*10:c<.95?1:(1-c)*20}else if(w.mode==='snore')k=sin((time+w.ph)*TAU/w.per);w.k=k;
-  if(!p.dead&&px>w.x0&&px<w.x1&&py>w.y0&&py<w.y1){if(w.fx)v2Push(p,w.fx*k*dt);if(w.fy&&k>0){p.vy=max(p.vy-w.fy*k*dt,-300);p.airD=0}}
+  if(!p.dead&&px>w.x0&&px<w.x1&&py>w.y0&&py<w.y1){if(w.fx&&!(w.mode==='const'&&p.ground))v2Push(p,w.fx*k*dt);if(w.fy&&k>0){p.vy=max(p.vy-w.fy*k*dt,-300);p.airD=0}}
   for(const e of ens)if(e.on&&!e.fly&&e.hp>0&&w.fx&&e.x>w.x0&&e.x<w.x1&&e.y>w.y0&&e.y<w.y1)v2Push(e,w.fx*k*dt*.5)}
  // water tides
  for(const w of v.water){w.sy=w.y0+(w.amp?(.5-.5*cos((time+(w.ph||0))*TAU/w.per))*w.amp:0)}
@@ -4790,13 +4790,13 @@ function v2Upd2(dt){const v=L.v2,p=pl,px=p.x+8,py=p.y+15;if(!v.rings)v.rings=[];
    if(H.t>H.per){H.t=0;H.warn=0;H.run=[];const x0=max(camX-60,H.x0*T-60);for(let i=0;i<6;i++)H.run.push({x:x0-i*58-(i%2)*22,ph:rnd()*6})}}else{H.t=max(0,H.t-dt)}}
  // gongs: stun nearby enemies when rung (see v2Shot)
  for(const q of v.sw){q.ring=max(0,(q.ring||0)-dt);if(q.cells&&q.t>0){q.t-=dt;if(q.t<=0){let blk=0;for(const[x,y]of q.cells)if(ovP(x*T,y*T,x*T+T,y*T+T))blk=1;if(blk)q.t=.3;else{for(const[x,y]of q.cells)L.grid[y][x]=q.code||4;sfx.tink()}}}}}
-function v2Shot(s){const v=L.v2;
+function v2Shot(s){const v=L.v2;v2CovShot(s);
  for(const q of v.icl||[])if(q.st==='hang'&&abs(s.x-q.x)<10&&s.y>q.y-4&&s.y<q.y+28){q.st='fall';q.vy=0;if(!s.pierce)s.life=0;sfx.tink();return}
  for(const q of v.crys)if(abs(s.x-q.x)<14&&abs(s.y-q.y)<18){if(!q.lit){q.lit=q.dur||9;tone(1200,.3,'sine',.05,600);boom(q.x,q.y,12,'#ffe9a8',160);say(q.x,q.y-24,'แสง!','#ffe9a8')}else q.lit=max(q.lit,q.dur||9);if(!s.pierce)s.life=0;return}
  for(const q of v.sw)if(abs(s.x-q.x)<16&&abs(s.y-q.y)<20){if(!s.pierce)s.life=0;if(q.ring>0)return;q.ring=.6;tone(180,1,'triangle',.08,-30);tone(360,.7,'sine',.05,-60);shake=max(shake,.15);v.rings.push({x:q.x,y:q.y,r:6,max:60,sp:240,hit:1});
    if(q.cells){q.t=q.dur||6;for(const[x,y]of q.cells){L.grid[y][x]=0;boom(x*T+15,y*T+15,6,'#ffd86a',100)}}
    let n=0;for(const e of ens)if(e.on&&e.hp>0&&e.type!=='xbig'&&Math.hypot(e.x+e.w/2-q.x,e.y+e.h/2-q.y)<(q.rad||280)){e.stunT=3;n++}if(n)say(q.x,q.y-28,'ฆ้องสะท้าน!','#ffd86a');return}}
-function v2Draw2(c0,c1){const v=L.v2;if(!v.rings)return;
+function v2Draw2(c0,c1){const v=L.v2;if(!v.rings)return;v2CovDraw(c0,c1);
  // water (back layer)
  for(const w of v.water){if(w.x1<c0||w.x0>c1)continue;const gr=g.createLinearGradient(0,w.sy,0,w.y1);gr.addColorStop(0,'rgba(90,200,255,.32)');gr.addColorStop(1,'rgba(20,60,140,.55)');g.fillStyle=gr;g.beginPath();g.moveTo(w.x0,w.y1);for(let x=w.x0;x<=w.x1;x+=12)g.lineTo(x,w.sy+sin(time*2.4+x*.04)*2.5);g.lineTo(w.x1,w.y1);g.closePath();g.fill();
   g.fillStyle='rgba(220,250,255,.55)';for(let x=w.x0;x<w.x1;x+=12)g.fillRect(x,w.sy+sin(time*2.4+x*.04)*2.5-1,8,1.5);if(w.cur){g.fillStyle='rgba(220,250,255,.25)';for(let i=0;i<10;i++){const xx=w.x0+((i*97+time*w.cur*1.4)%(w.x1-w.x0+1)+(w.x1-w.x0))%(w.x1-w.x0),yy=w.sy+20+((i*53)%max(20,w.y1-w.sy-30));g.fillRect(xx,yy,14,1.2)}}}
@@ -4837,6 +4837,21 @@ function v2Draw2(c0,c1){const v=L.v2;if(!v.rings)return;
  for(const H of v.herds||[]){if(H.run){const im=NI.u_walk0;for(const b of H.run){if(b.x<c0-60||b.x>c1+60)continue;nShadow(b.x,H.y,26);g.save();g.translate(b.x,H.y+sin(time*24+b.ph)*1.5);g.globalAlpha=.92;g.filter='sepia(.6) brightness(.8)';if(im&&im.width){const h=46,w=h*im.width/im.height;g.drawImage(im,-w/2,-h,w,h)}g.filter='none';g.restore();puff(b.x-24,H.y-2,0)}}
  if(!H.run&&H.warn){g.fillStyle='rgba(200,150,80,.15)';g.fillRect(camX,H.y-60,90,60)}}
  for(const e of ens)if(e.type==='xbig'&&e.on&&e.hp>0)xBigDraw2(e)}
+// ---------------- hidden secret rooms ----------------
+const covClosed=c=>c.gates.some(([x,y])=>L.grid[y][x]!==0);
+let v2CovSave=null;
+function v2CovOn(){const v=L.v2;if(!v||!v.cov||!v.cov.length)return;v2CovSave=[];for(const c of v.cov){if(!covClosed(c))continue;const[x0,y0,x1,y1]=c.r;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){v2CovSave.push([x,y,L.grid[y][x]]);L.grid[y][x]=1}for(const[x,y]of c.gates){v2CovSave.push([x,y,L.grid[y][x]]);L.grid[y][x]=1}}}
+function v2CovOff(){if(!v2CovSave)return;for(let i=v2CovSave.length-1;i>=0;i--){const[x,y,o]=v2CovSave[i];L.grid[y][x]=o}v2CovSave=null}
+function v2CovUpd(){const v=L.v2;if(!v.cov)return;for(const c of v.cov){c.cd=max(0,(c.cd||0)-1/60);const cl=covClosed(c),[x0,y0,x1,y1]=c.r;if(!cl&&!c.op){c.op=1;say((x0+x1+1)*T/2,y0*T-6,'ห้องลับ!','#ffe27a');sfx.get()}
+  for(const k of picks)if(k.x+k.w/2>x0*T&&k.x+k.w/2<(x1+1)*T&&k.y+k.h/2>y0*T-10&&k.y+k.h/2<(y1+1)*T+10)k.hid=cl?1:0}}
+function covCol(code){return code>20&&code<30?WEAPONS[code-20].c:code===14?'#ff7ae0':'#c890ff'}
+function v2CovDraw(c0,c1){const v=L.v2;if(!v.cov)return;for(const c of v.cov){if(!covClosed(c))continue;const col=covCol(c.code),gt=((time+c.r[0]*.37)%4.2);
+  for(const[x,y]of c.gates){const X=x*T,Y=y*T;if(X<c0-30||X>c1)continue;g.strokeStyle='rgba(10,8,20,.4)';g.lineWidth=1.1;g.beginPath();g.moveTo(X+8,Y+2);g.lineTo(X+13,Y+11);g.lineTo(X+10,Y+17);g.lineTo(X+16,Y+28);g.moveTo(X+13,Y+11);g.lineTo(X+21,Y+14);g.moveTo(X+10,Y+17);g.lineTo(X+5,Y+22);g.stroke();
+   g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=.8;g.beginPath();g.moveTo(X+9,Y+3);g.lineTo(X+14,Y+12);g.stroke();
+   if(gt<.35)gl(col,X+13,Y+12,6+gt*20,(.35-gt)*2)}}}
+function v2CovShot(s){const v=L.v2;if(!v.cov)return;const tx=floor((s.x+(s.vx||0)*.04)/T),ty=floor(s.y/T);for(const c of v.cov){if(!covClosed(c)||c.cd>0)continue;if(c.gates.some(([x,y])=>x===tx&&y===ty)){c.cd=1.6;
+  const ok=c.code>20&&c.code<30?s.wp===c.code-20:c.code===14?(s.wp===0&&s.k===3):false;if(!ok){say(tx*T+15,ty*T-6,c.code===13?'ผนังร้าว... ลองโขกจากด้านล่าง':c.code===14?'ผนังร้าว... ต้องใช้แรงมากกว่านี้':'ผนังร้าว... ลองอาวุธอื่น',covCol(c.code));gl(covCol(c.code),tx*T+15,ty*T+15,22,.6)}}}}
 
 // =====================================================================
 // v2c: hand-built stages 2-9 (each with its own layout + gimmick + cast)
@@ -4844,10 +4859,14 @@ function v2Draw2(c0,c1){const v=L.v2;if(!v.rings)return;
 const V2G={};
 // small helpers ------------------------------------------------------
 // closed hut on a floor with a weapon gate on its left wall; returns [secret, item]
-function v2Hut(G,S,x,yF,code,item){S(x,yF-3,x+4,yF-1,1);S(x+1,yF-2,x+3,yF-1,0);G[yF-2][x]=G[yF-1][x]=code;
- return[{code,tx:x,ty:yF-1,sx:x-1.6,sy:yF},[(x+2.5)*T-(item==='h'?8:12),yF*T-(item==='h'?22:34),item]]}
+// hidden secret: a small 2x2 dip in the walkway; the dip's far wall is a cracked weapon gate and the
+// treasure room sits UNDER the walkway, drawn as solid rock until the gate breaks (see v2CovOn)
+let v2CovTmp=[];
+function v2Hut(G,S,x,yF,code,item,o){o=o||{};if(o.fill)S(x-1,yF,x+7,yF+4,1);S(x,yF,x+1,yF+1,0);G[yF+1][x+2]=G[yF+2][x+2]=code;S(x+3,yF+1,x+5,yF+2,0);
+ v2CovTmp.push({r:[x+3,yF+1,x+5,yF+2],gates:[[x+2,yF+1],[x+2,yF+2]],code,cd:0});
+ return[{code,tx:x+2,ty:yF+1,sx:x+1,sy:yF+2},[(x+4.5)*T-(item==='h'?8:12),(yF+3)*T-(item==='h'?22:34),item]]}
 // nook above a walkway sealed by helmet blocks (13)
-function v2Nook(G,S,x,yF,item){S(x-1,yF-7,x+2,yF-3,1);S(x,yF-6,x+1,yF-4,0);G[yF-3][x]=G[yF-3][x+1]=13;return[{code:13,tx:x,ty:yF-3,sx:x+.5,sy:yF},[(x+.5)*T-8,(yF-3)*T-22,item]]}
+function v2Nook(G,S,x,yF,item){S(x-1,yF-7,x+2,yF-3,1);S(x,yF-6,x+1,yF-4,0);G[yF-3][x]=G[yF-3][x+1]=13;v2CovTmp.push({r:[x,yF-6,x+1,yF-4],gates:[[x,yF-3],[x+1,yF-3]],code:13,cd:0});return[{code:13,tx:x,ty:yF-3,sx:x+.5,sy:yF},[(x+.5)*T-8,(yF-3)*T-22,item]]}
 function v2Pit(G,S,x0,x1,yF,d){S(x0,yF,x1,yF+(d||2),0);for(let x=x0;x<=x1;x++)G[yF+(d||2)][x]=2}
 // lock room: ceiling + side walls with doors of height dh at the floor
 function v2Room(S,x0,x1,y0,yF,dh,o){S(x0,y0-3,x1,y0-1,1);S(x0-1,y0-3,x0-1,yF-1-dh,1);S(x1+1,y0-3,x1+1,yF-1-dh,1);
@@ -4857,9 +4876,9 @@ const PK=(x,yF,k)=>[x*T-(k==='h'?8:k==='t'?12:8),yF*T-(k==='h'?22:k==='t'?24:16)
 // ---------------- STAGE 2: HIMAVANTA (mountain climb: ice floors, icicles) ----------------
 V2G[2]=function(){const LW=220,R=30,[G,S]=v2Grid(LW,R),sec=[],pk=[];let q;
  // A: frozen valley
- S(1,0,30,26,0);q=v2Hut(G,S,24,27,21,'A0');sec.push(q[0]);pk.push(q[1]);
+ S(1,0,30,26,0);
  // B: icy staircase
- for(const[x0,x1,f]of[[31,34,25],[35,38,23],[39,42,21],[43,46,19],[47,60,17]])S(x0,0,x1,f-1,0);v2Pit(G,S,52,54,17,2);
+ for(const[x0,x1,f]of[[31,34,25],[35,38,23],[39,42,21],[43,46,19],[47,60,17]])S(x0,0,x1,f-1,0);v2Pit(G,S,52,54,17,2);q=v2Hut(G,S,56,17,21,'A0');sec.push(q[0]);pk.push(q[1]);
  // C: ice cave with icicles + spike pit
  S(61,12,95,16,0);v2Pit(G,S,76,78,17,2);S(70,15,71,16,1);
  // D: lock room
@@ -4922,7 +4941,7 @@ V2G[4]=function(){const LW=230,R=26,[G,S]=v2Grid(LW,R),sec=[],pk=[];let q;const 
  S(108,16,131,17,1);wnd(126,130,4,15,0,2600);isl(131,150,9,8);
  v.mps.push({x:110*T,y:9*T,w:3*T,h:14,on:1,ax:110*T,ay:9*T,bx:124*T,by:9*T,per:5,ph:0,kind:'cloud'},{x:116*T,y:6*T,w:3*T,h:14,on:1,ax:116*T,ay:6*T,bx:116*T,by:12*T,per:4,ph:1.5,kind:'cloud'});
  wnd(133,149,0,8,-110,0,'gust',4.5,0);
- isl(154,170,9);q=v2Hut(G,S,156,9,14,'h');sec.push(q[0]);pk.push(q[1]);
+ isl(154,170,9);q=v2Hut(G,S,156,9,14,'h',{fill:1});sec.push(q[0]);pk.push(q[1]);
  wnd(164,180,0,24,140,0);
  // griffin roost (mini boss)
  isl(177,201,9,3);S(181,0,199,0,1);S(180,0,180,3,1);S(200,0,200,3,1);const den={x0:181,x1:199,y0:1,y1:8,doors:[[180,4,8],[200,4,8]],t:'สกุณาเหล็ก',st:0,big:1,waves:[[XE('xbig',194,9)]]};
@@ -4931,7 +4950,7 @@ V2G[4]=function(){const LW=230,R=26,[G,S]=v2Grid(LW,R),sec=[],pk=[];let q;const 
  L0.pk=[...pk,PK(68,3,'t'),PK(118,16,'l'),PK(145,9,'l'),PK(36,9,'1')];
  L0.E=[XE('xcrow',15,0,{fy:3}),XE('xguard',33,9),XE('xbomber',44,0,{fy:2}),XE('xlancer',55,9),XE('xhop',74,9),XE('xroll',78,9),XE('xcrow',112,0,{fy:3}),XE('xguard',120,16),XE('xhop',128,16),
   XE('xlancer',140,9),XE('xbomber',146,0,{fy:1.5}),XE('xcrow',158,0,{fy:3}),XE('xhop',167,9)];
- L0.cps=[{x:60,y:9*T-30},{x:48*T,y:9*T-30},{x:82*T,y:9*T-30},{x:132*T,y:9*T-30},{x:172*T,y:9*T-30},{x:(L0.bx-3)*T,y:9*T-30}];
+ L0.cps=[{x:60,y:9*T-30},{x:48*T,y:9*T-30},{x:82*T,y:9*T-30},{x:132*T,y:9*T-30},{x:166*T,y:9*T-30},{x:(L0.bx-3)*T,y:9*T-30}];
  L0.props=[];L0.zones=[[0,0,LW,R,'#e0d8ff']];return L0};
 // ---------------- STAGE 5: NAGA KEEP (arrow traps, naga-head crushers, fire statues, two-level temple) ----------------
 V2G[5]=function(){const LW=220,R=30,[G,S]=v2Grid(LW,R),sec=[],pk=[];let q;const v={emit:[],crush:[]};
@@ -5009,7 +5028,7 @@ V2G[7]=function(){const LW=220,R=30,[G,S]=v2Grid(LW,R),sec=[],pk=[];let q;const 
  L0.pk=[...pk,PK(42,20,'t'),PK(54,13,'l'),PK(76.5,15,'l'),PK(120,15,'1')];
  L0.E=[XE('xcharge',9,9),XE('xleap',16.5,10),XE('xleap',19,10),XE('xcharge',26,9),XE('xfish',40,0,{fy:12}),XE('xpuff',50,0,{fy:17}),XE('xfish',58,0,{fy:20}),XE('xhop',72,28),XE('xfish',76,0,{fy:24}),
   XE('xpuff',114,0,{fy:18}),XE('xhop',135,9),XE('xleap',142,10),XE('xleap',144,10),XE('xguard',155,9),XE('xroll',168,9)];
- L0.cps=[{x:60,y:9*T-30},{x:32*T,y:9*T-30},{x:81*T,y:28*T-30},{x:112*T,y:24*T-30},{x:131*T,y:9*T-30},{x:170*T,y:9*T-30},{x:(L0.bx-3)*T,y:9*T-30}];
+ L0.cps=[{x:60,y:9*T-30},{x:29*T,y:9*T-30},{x:81*T,y:28*T-30},{x:105*T,y:28*T-30},{x:131*T,y:9*T-30},{x:170*T,y:9*T-30},{x:(L0.bx-3)*T,y:9*T-30}];
  L0.props=[{x:4*T,y:9*T,k:0,v:.4},{x:28*T,y:9*T,k:1,v:.6}];L0.zones=[[0,0,LW,9,'#c8e8f8'],[0,9,LW,R,'#6aa8d8']];return L0};
 // ---------------- STAGE 8: BADLANDS (stampedes, quicksand, sandstorm gusts) ----------------
 V2G[8]=function(){const LW=230,R=26,[G,S]=v2Grid(LW,R),sec=[],pk=[];let q;const v={sand:[],wind:[],ph:1};
@@ -5644,16 +5663,16 @@ function drawProp(p){const si=p.s!=null?p.s:L.si,st=STAGES[si],x=p.x,t=time+p.v*
 function drawWorld(){const si=L.si,st=STAGES[si];let sx=0,sy=0;if(shake>0){sx=(rnd()-.5)*24*shake;sy=(rnd()-.5)*24*shake}
  drawBack(camX,camY);camR=Math.round(camX*S)/S;camYR=Math.round(camY*S)/S;if(!L.vert){g.save();g.scale(ZM,ZM);g.translate(0,-camYR);drawLiquid(camX,camYR);g.restore()}g.save();g.scale(ZM,ZM);g.translate(-camR+sx,-camYR+sy);if(L.rotA){g.translate(L.rotC[0],L.rotC[1]);g.rotate(L.rotA);g.translate(-L.rotC[0],-L.rotC[1])}
  const tp=L.top|0,c0=max(0,floor(camX/T)-1-(L.rotA?4:0)),c1=min(L.LW-1,c0+23+(L.rotA?8:0)),r0=max(tp,floor(camY/T)-1-(L.rotA?6:0)),r1=min(L.R-1,r0+14+(L.rotA?12:0)),G=L.grid;
- if(L.sz)secBack();const NEON=pOn(),TF=NEON?PTILE[L.si]:null;if(NEON&&L.si===0)nDecor(G,c0,c1,r0,r1,tp);if(NEON)hideFill(1);
+ if(L.sz)secBack();const NEON=pOn(),TF=NEON?PTILE[L.si]:null;if(NEON&&L.si===0)nDecor(G,c0,c1,r0,r1,tp);if(NEON)hideFill(1);if(L.v2)v2CovOn();
  for(let x=c0;x<=c1;x++)for(let y=r0;y<=r1;y++){const v0=G[y][x];if(v0!==1){if(v0>2&&!(NEON&&v0===4&&L.si===11))drawTile(v0,x,y);continue}if(NEON){TF(G,x,y,tp);continue}const up=y>tp&&G[y-1][x]===1,d=up?(y>tp+1&&G[y-2][x]===1?2:1):0;g.drawImage(A.body[d*2+((x*7+y*13+x*y)&1)],x*T,y*T,T,T);
   if(x>0&&G[y][x-1]!==1)g.drawImage(A.eL,x*T,y*T,6,T);if(x<L.LW-1&&G[y][x+1]!==1)g.drawImage(A.eR,x*T+T-8,y*T,8,T);if(y<L.R-1&&G[y+1][x]!==1)g.drawImage(A.un,x*T,y*T+T-8,T,20)}
  for(let x=c0;x<=c1;x++)for(let y=r0;y<=r1;y++){const v=G[y][x];if(v===2){if(L.cf&&y>tp&&G[y-1][x]===1){g.save();g.translate(x*T,y*T+T);g.scale(1,-1);g.drawImage(A.spike,0,0,T,T);g.restore()}else g.drawImage(A.spike,x*T,y*T,T,T)}else if(!NEON&&v===1&&(y===tp||G[y-1][x]!==1)&&!(y>tp&&(G[y-1][x]===2||LQ(G[y-1][x]))))g.drawImage(A.cap[(x*5+y)&1],x*T,y*T-6,T,12)}
- if(NEON)hideFill(0);for(const p of L.props)if(p.x>camX-60&&p.x<camX+W+60&&p.y>camY-80&&p.y<camY+H+100)drawProp(p);
+ if(NEON)hideFill(0);if(L.v2)v2CovOff();for(const p of L.props)if(p.x>camX-60&&p.x<camX+W+60&&p.y>camY-80&&p.y<camY+H+100)drawProp(p);
  if(L.objs)drawObjs();if(L.o2)drawO2();if(L.gd)drawGarden();if(L.cf)drawCF();if(L.ms)drawMS();if(L.uc)drawUC();if(L.fc)drawFC();if(L.ac)drawACorr();if(L.sr)drawSR();if(L.ac)ptHubDraw();if(L.estn)drawEStn();if(L.v2)v2Draw();if(flareT>0)lt(camX+W/2,camY+H/2,900,'#fff4e0',min(1,flareT/1.5));
  for(const q of L.signs)if(q[0]>camX-60&&q[0]<camX+W+60&&q[1]>camY-40&&q[1]<camY+H+100){const x=q[0],y=q[1]-56+sin(time*3)*2;gl('#5ff0ff',x,y,30,.4);rr(g,x-17,y-15,34,30,5);g.fillStyle='rgba(8,26,48,.7)';g.fill();g.strokeStyle='rgba(125,249,255,.95)';g.lineWidth=1.2;g.stroke();g.fillStyle='#7df9ff';for(let i=0;i<2;i++){const yy=y+2+i*9-((time*12)%9);g.beginPath();g.moveTo(x-8,yy+4);g.lineTo(x,yy-4);g.lineTo(x+8,yy+4);g.lineTo(x,yy);g.closePath();g.fill()}otxt('ไต่ผนัง',x,y+27,8.5,'#c8fbff');lt(x,y,54,'#7df9ff',.6)}
  for(let i=1;i<L.cps.length;i++){const c=L.cps[i],on=cp>=i,by=c.y+30;if(c.x<camX-40||c.x>camX+W+40||c.y<camY-80||c.y>camY+H+40)continue;rr(g,c.x-2.5,by-36,5,36,2);fo('#2a3050');rr(g,c.x-6,by-4,12,4,1.5);fo('#3a4262');g.beginPath();g.arc(c.x,by-39,5.5,0,TAU);fo(on?'#7dffb0':'#5a6488');if(on){gl('#7dffb0',c.x,by-39,15+sin(time*5)*3,.85);lt(c.x,by-39,70,'#7dffb0',.8);g.strokeStyle='rgba(125,255,176,.5)';g.lineWidth=1.2;g.beginPath();g.arc(c.x,by-39,9+((time*14)%10),0,TAU);g.stroke()}}
  if(camLock){const gx=L.maxCam+1;for(let i=0;i<9;i++)gl(st.c2,gx,i*34+((time*80)%34),11,.65);g.fillStyle=hexA(st.c2,.55);g.fillRect(gx-1.5,0,3,FY);lt(gx,FY/2,60,st.c2,.5)}
- for(const k of picks){const cy=k.y+6+sin(k.t*5)*1.5;if(k.k==='b'){if(k.t<7||floor(time*14)%2)boltIcon(k.x+5,k.y+5,k.v>=5?.85:.6);continue}if(k.k==='h'){heartIcon(k.x+8,k.y+10+sin(k.t*3)*1.5,1);lt(k.x+8,k.y+10,70,'#ff5a8a',.9)}else if(k.k[0]==='A'){capsule(+k.k[1],k.x+12,k.y+34);lt(k.x+12,k.y+14,90,AN[+k.k[1]][3],1)}else if(k.k==='t'){tankIcon(k.x+6,cy,1.15,1);lt(k.x+6,cy,60,'#ffe27a',.9)}else if(k.k==='1'){gl('#7dffb0',k.x+6,cy,14,.75);axIcon(k.x+6,cy+1,.78)}
+ for(const k of picks){if(k.hid)continue;const cy=k.y+6+sin(k.t*5)*1.5;if(k.k==='b'){if(k.t<7||floor(time*14)%2)boltIcon(k.x+5,k.y+5,k.v>=5?.85:.6);continue}if(k.k==='h'){heartIcon(k.x+8,k.y+10+sin(k.t*3)*1.5,1);lt(k.x+8,k.y+10,70,'#ff5a8a',.9)}else if(k.k[0]==='A'){capsule(+k.k[1],k.x+12,k.y+34);lt(k.x+12,k.y+14,90,AN[+k.k[1]][3],1)}else if(k.k==='t'){tankIcon(k.x+6,cy,1.15,1);lt(k.x+6,cy,60,'#ffe27a',.9)}else if(k.k==='1'){gl('#7dffb0',k.x+6,cy,14,.75);axIcon(k.x+6,cy+1,.78)}
   else if(k.k==='e'){gl('#c9a0ff',k.x+6,cy,14,.8);rr(g,k.x+1,cy-5,10,10,3);fo('#2a2060',.9);g.fillStyle='#d8c0ff';g.beginPath();g.moveTo(k.x+7,cy-4);g.lineTo(k.x+3.5,cy+.6);g.lineTo(k.x+6,cy+.6);g.lineTo(k.x+5,cy+4);g.lineTo(k.x+8.6,cy-.8);g.lineTo(k.x+6.2,cy-.8);g.fill()}
   else{const r=k.k==='l'?7:4.5;gl('#ffe27a',k.x+6,cy,r*2.5,.85);g.beginPath();g.arc(k.x+6,cy,r,0,TAU);fo('#fff7c8',.9);g.fillStyle='#ff8a1e';g.beginPath();g.arc(k.x+6,cy,r*.5,0,TAU);g.fill()}lt(k.x+6,cy,40,'#ffffff',.6)}
  for(const e of ens)if(e.on&&e.x>camX-40&&e.x<camX+W+40)drawEnemy(e);
